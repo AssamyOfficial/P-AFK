@@ -1,0 +1,28 @@
+name: P-AFK
+version: 1.0.0
+main: corp.prime.afk.PAfk
+api-version: '1.20.6'
+folia-supported: true
+author: PrimeDev
+description: Central AFK system for the PRIME plugin ecosystem
+softdepend:
+  - PlaceholderAPI
+commands:
+  afk:
+    description: Toggle your AFK status
+    usage: /afk
+    permission: pafk.use
+  pafk:
+    description: P-AFK administration
+    usage: /pafk <reload|version>
+    permission: pafk.admin
+permissions:
+  pafk.use:
+    description: Allows toggling AFK status
+    default: true
+  pafk.admin:
+    description: Allows managing P-AFK
+    default: op
+  pafk.bypass.combat:
+    description: Allows entering AFK while combat-tagged
+    default: op
