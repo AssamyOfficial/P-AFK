@@ -1,9 +1,6 @@
 settings:
   enabled: true
   prefix: "<gradient:#36D1FF:#7B7CFF><bold>P-AFK</bold></gradient> <dark_gray>»</dark_gray>"
-  auto-afk:
-    enabled: false
-    idle-seconds: 300
   god-mode:
     enabled: false
   combat:
@@ -12,7 +9,7 @@ settings:
     bypass-permission: "pafk.bypass.combat"
   messages:
     enabled: true
-    broadcast: false
+
 messages:
   player-only: "<red>Эту команду может выполнить только игрок."
   no-permission: "<red>Недостаточно прав."
