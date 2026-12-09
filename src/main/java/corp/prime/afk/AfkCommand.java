@@ -17,7 +17,7 @@ final class AfkCommand implements CommandExecutor {
             sender.sendMessage(MiniMessageUtil.render(plugin.getConfig().getString("messages.player-only", "<red>Только игрок.</red>")));
             return true;
         }
-        if (!plugin.getConfig().getBoolean("settings.enabled", true)) {
+        if (!plugin.getConfig().getBoolean("settings.enabled", true) && !manager.isAfk(player)) {
             player.sendMessage(MiniMessageUtil.render(plugin.getConfig().getString("messages.feature-disabled", "<red>AFK отключён.</red>")));
             return true;
         }
