@@ -1,0 +1,33 @@
+settings:
+  enabled: true
+  prefix: "<gradient:#36D1FF:#7B7CFF><bold>P-AFK</bold></gradient> <dark_gray>»</dark_gray>"
+  auto-afk:
+    enabled: false
+    idle-seconds: 300
+  god-mode:
+    enabled: false
+  combat:
+    enabled: true
+    tag-seconds: 15
+    bypass-permission: "pafk.bypass.combat"
+  messages:
+    enabled: true
+    broadcast: false
+messages:
+  player-only: "<red>Эту команду может выполнить только игрок."
+  no-permission: "<red>Недостаточно прав."
+  feature-disabled: "<red>AFK временно отключён на сервере."
+  enabled: "<gray>Вы отошли от клавиатуры. <dark_gray>(AFK)</dark_gray>"
+  disabled: "<green>Вы снова активны."
+  combat: "<red>Нельзя уйти в AFK во время боя. Осталось <white>%seconds%</white> сек."
+  reload: "<green>Конфигурация P-AFK перезагружена."
+  version: "<gray>Версия <aqua>%version%</aqua>."
+  help:
+    - "<dark_gray><strikethrough>                                      </strikethrough>"
+    - "<gradient:#36D1FF:#7B7CFF><bold>P-AFK</bold></gradient> <gray>• <white>КОМАНДЫ"
+    - "<dark_gray>Единая система AFK для PRIME"
+    - ""
+    - "<aqua>/afk</aqua> <dark_gray>—</dark_gray> <gray>включить или выключить AFK"
+    - "<aqua>/pafk reload</aqua> <dark_gray>—</dark_gray> <gray>перезагрузить конфигурацию"
+    - "<aqua>/pafk version</aqua> <dark_gray>—</dark_gray> <gray>версия плагина"
+    - "<dark_gray><strikethrough>                                      </strikethrough>"
