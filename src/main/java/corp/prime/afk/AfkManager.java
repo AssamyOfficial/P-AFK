@@ -257,7 +257,7 @@ final class AfkManager implements Listener, AfkService {
         history.addAll(data.getStringList("history"));
     }
 
-    private void saveHistory() {
+    private synchronized void saveHistory() {
         if (!plugin.getConfig().getBoolean("settings.administration.history.enabled", true)) return;
         YamlConfiguration data = new YamlConfiguration();
         synchronized (history) { data.set("history", new ArrayList<>(history)); }
