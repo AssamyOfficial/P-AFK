@@ -3,12 +3,21 @@ package corp.prime.afk;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
 
-final class PAfkCommand implements CommandExecutor {
+import java.util.List;
+import java.util.Locale;
+
+final class PAfkCommand implements CommandExecutor, TabCompleter {
+    private static final List<String> ADMIN_ACTIONS = List.of("help", "list", "history", "reload", "version");
+
     private final PAfk plugin;
     private final AfkManager manager;
 
-    PAfkCommand(PAfk plugin, AfkManager manager) { this.plugin = plugin; this.manager = manager; }
+    PAfkCommand(PAfk plugin, AfkManager manager) {
+        this.plugin = plugin;
+        this.manager = manager;
+    }
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
@@ -16,7 +25,7 @@ final class PAfkCommand implements CommandExecutor {
             sender.sendMessage(MiniMessageUtil.render(plugin.getConfig().getString("messages.no-permission", "<red>Недостаточно прав.</red>")));
             return true;
         }
-        String action = args.length == 0 ? "help" : args[0].toLowerCase();
+        String action = args.length == 0 ? "help" : args[0].toLowerCase(Locale.ROOT);
         switch (action) {
             case "reload" -> {
                 plugin.reloadSettings();
@@ -45,5 +54,14 @@ final class PAfkCommand implements CommandExecutor {
             default -> plugin.getConfig().getStringList("messages.help").forEach(line -> sender.sendMessage(MiniMessageUtil.render(line)));
         }
         return true;
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        if (!sender.hasPermission("pafk.admin") || args.length != 1) return List.of();
+        String prefix = args[0].toLowerCase(Locale.ROOT);
+        return ADMIN_ACTIONS.stream()
+                .filter(action -> action.startsWith(prefix))
+                .toList();
     }
 }
