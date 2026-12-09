@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 — Tab completion
+
+### Added
+- Добавлено автодополнение аргументов `/pafk` по клавише Tab.
+- Подсказки фильтруются по введённому префиксу и доступны только игрокам с `pafk.admin`.
+
 ## 1.1.0 — Player Experience & Administration
 
 ### Player Experience
