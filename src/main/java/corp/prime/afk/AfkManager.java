@@ -220,7 +220,13 @@ final class AfkManager implements Listener, AfkService {
         String permission = plugin.getConfig().getString("settings.administration.notifications.permission", "pafk.notify");
         String key = enabled ? "notify-enabled" : "notify-disabled";
         String message = plugin.getConfig().getString("messages." + key, "<gray>%player% AFK status changed.</gray>").replace("%player%", player.getName());
-        Bukkit.getOnlinePlayers().stream().filter(p -> p.hasPermission(permission)).forEach(p -> p.sendMessage(MiniMessageUtil.render(message)));
+        for (Player target : Bukkit.getOnlinePlayers()) {
+            plugin.scheduler().run(target, () -> {
+                if (target.isOnline() && target.hasPermission(permission)) {
+                    target.sendMessage(MiniMessageUtil.render(message));
+                }
+            });
+        }
     }
 
     private void send(Player player, String key) {
