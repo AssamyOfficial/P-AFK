@@ -43,7 +43,8 @@ final class AfkManager implements Listener, AfkService {
     }
 
     @Override public boolean setAfk(Player player, boolean value) {
-        if (player == null || !player.isOnline() || !plugin.getConfig().getBoolean("settings.enabled", true)) return false;
+        if (player == null || !player.isOnline()) return false;
+        if (value && !plugin.getConfig().getBoolean("settings.enabled", true)) return false;
         UUID id = player.getUniqueId();
         if (value) {
             if (isAfk(player) || (getCombatSecondsLeft(player) > 0L && !hasCombatBypass(player))) return false;
