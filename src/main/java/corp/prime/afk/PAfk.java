@@ -19,13 +19,17 @@ public final class PAfk extends JavaPlugin {
         afkManager = new AfkManager(this);
 
         getServer().getPluginManager().registerEvents(afkManager, this);
-        PluginCommand afk = Objects.requireNonNull(getCommand("afk"), "Missing /afk command");
-        afk.setExecutor(new AfkCommand(this, afkManager));
-
-        PluginCommand admin = Objects.requireNonNull(getCommand("pafk"), "Missing /pafk command");
-        admin.setExecutor(new PAfkCommand(this));
+        Objects.requireNonNull(getCommand("afk"), "Missing /afk command")
+                .setExecutor(new AfkCommand(this, afkManager));
+        Objects.requireNonNull(getCommand("pafk"), "Missing /pafk command")
+                .setExecutor(new PAfkCommand(this, afkManager));
 
         getServer().getServicesManager().register(AfkService.class, afkManager, this, ServicePriority.Highest);
+
+        if (getConfig().getBoolean("settings.auto-afk.enabled", true)) {
+            long interval = Math.max(1L, getConfig().getLong("settings.auto-afk.check-interval-ticks", 20L));
+            scheduler.runGlobalRepeating(afkManager::tick, interval, interval);
+        }
 
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             new PAfkExpansion(this, afkManager).register();
@@ -41,9 +45,6 @@ public final class PAfk extends JavaPlugin {
         getLogger().info("P-AFK disabled.");
     }
 
-    void reloadSettings() {
-        reloadConfig();
-    }
-
+    void reloadSettings() { reloadConfig(); }
     PrimeScheduler scheduler() { return scheduler; }
 }
