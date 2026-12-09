@@ -26,10 +26,26 @@ final class PrimeScheduler {
         Bukkit.getScheduler().runTask(plugin, task);
     }
 
+    void runGlobalRepeating(Runnable task, long initialDelay, long period) {
+        if (!folia) {
+            Bukkit.getScheduler().runTaskTimer(plugin, task, initialDelay, period);
+            return;
+        }
+        try {
+            Object scheduler = Bukkit.getServer().getClass().getMethod("getGlobalRegionScheduler").invoke(Bukkit.getServer());
+            Method method = scheduler.getClass().getMethod("runAtFixedRate", Plugin.class, Consumer.class, long.class, long.class);
+            method.setAccessible(true);
+            method.invoke(scheduler, plugin, (Consumer<Object>) ignored -> task.run(), initialDelay, period);
+        } catch (ReflectiveOperationException | RuntimeException exception) {
+            plugin.getLogger().severe("Unable to schedule global P-AFK task: " + exception.getMessage());
+        }
+    }
+
     private boolean runEntity(Player player, Runnable task) {
         try {
             Object scheduler = player.getClass().getMethod("getScheduler").invoke(player);
             Method method = scheduler.getClass().getMethod("run", Plugin.class, Consumer.class, Runnable.class);
+            method.setAccessible(true);
             method.invoke(scheduler, plugin, (Consumer<Object>) ignored -> task.run(), null);
             return true;
         } catch (ReflectiveOperationException | RuntimeException exception) {
