@@ -19,7 +19,9 @@ public final class PAfk extends JavaPlugin {
 
         getServer().getPluginManager().registerEvents(afkManager, this);
         Objects.requireNonNull(getCommand("afk"), "Missing /afk command").setExecutor(new AfkCommand(this, afkManager));
-        Objects.requireNonNull(getCommand("pafk"), "Missing /pafk command").setExecutor(new PAfkCommand(this, afkManager));
+        PAfkCommand adminCommand = new PAfkCommand(this, afkManager);
+        Objects.requireNonNull(getCommand("pafk"), "Missing /pafk command").setExecutor(adminCommand);
+        Objects.requireNonNull(getCommand("pafk"), "Missing /pafk command").setTabCompleter(adminCommand);
         getServer().getServicesManager().register(AfkService.class, afkManager, this, ServicePriority.Highest);
 
         long interval = Math.max(1L, getConfig().getLong("settings.auto-afk.check-interval-ticks", 20L));
