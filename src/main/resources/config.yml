@@ -1,30 +1,79 @@
+# P-AFK 1.1 / 1.2 — all features are configurable.
+# MiniMessage and HEX colors are supported. Reload with /pafk reload.
+
 settings:
   enabled: true
-  prefix: "<gradient:#36D1FF:#7B7CFF><bold>P-AFK</bold></gradient> <dark_gray>»</dark_gray>"
+  prefix: "<#75DFFF><bold>P-AFK</bold></#75DFFF> <dark_gray>»</dark_gray>"
+
+  auto-afk:
+    enabled: true
+    idle-seconds: 300
+    check-interval-ticks: 20
+
+  auto-exit:
+    movement: true
+    chat: true
+    interaction: true
+    command: true
+    combat: true
+    death: true
+
   god-mode:
     enabled: false
+
   combat:
     enabled: true
     tag-seconds: 15
     bypass-permission: "pafk.bypass.combat"
+
+  limits:
+    max-duration-seconds: 0 # 0 = unlimited; reaching the limit exits AFK.
+    auto-kick:
+      enabled: false
+      after-seconds: 1800
+      bypass-permission: "pafk.bypass.autokick"
+
+  administration:
+    notifications:
+      enabled: false
+      permission: "pafk.notify"
+    history:
+      enabled: true
+      max-entries: 100
+
   messages:
     enabled: true
 
 messages:
-  player-only: "<red>Эту команду может выполнить только игрок."
-  no-permission: "<red>Недостаточно прав."
-  feature-disabled: "<red>AFK временно отключён на сервере."
-  enabled: "<gray>Вы отошли от клавиатуры. <dark_gray>(AFK)</dark_gray>"
-  disabled: "<green>Вы снова активны."
-  combat: "<red>Нельзя уйти в AFK во время боя. Осталось <white>%seconds%</white> сек."
-  reload: "<green>Конфигурация P-AFK перезагружена."
-  version: "<gray>Версия <aqua>%version%</aqua>."
+  player-only: "<red>◆</red> <gray>Эту команду может выполнить только игрок.</gray>"
+  no-permission: "<red>◆</red> <gray>Недостаточно прав.</gray>"
+  feature-disabled: "<red>◆</red> <gray>AFK временно отключён на сервере.</gray>"
+  enabled: "<#75DFFF>◆</#75DFFF> <gray>Вы отошли от клавиатуры.</gray>"
+  disabled: "<#75DFFF>◆</#75DFFF> <gray>Вы снова активны.</gray>"
+  combat: "<red>◆</red> <gray>Нельзя уйти в AFK во время боя. Осталось <white>%seconds%</white> сек.</gray>"
+  reload: "<green>◆</green> <gray>Конфигурация успешно перезагружена.</gray>"
+  version: "<gray>Версия <#75DFFF>%version%</#75DFFF>.</gray>"
+  auto-kick: "<red>Вы были отключены за длительное отсутствие активности.</red>"
+  max-duration: "<yellow>Время нахождения AFK достигло установленного лимита.</yellow>"
+  list-empty: "<gray>Сейчас нет игроков в AFK.</gray>"
+  list-header: "<#75DFFF><bold>AFK-ИГРОКИ</bold></#75DFFF> <dark_gray>•</dark_gray> <gray>%count%</gray>"
+  list-entry: "<#75DFFF>%player%</#75DFFF> <dark_gray>—</dark_gray> <gray>%time%</gray>"
+  history-header: "<#75DFFF><bold>ИСТОРИЯ AFK</bold></#75DFFF>"
+  history-empty: "<gray>История пока пуста.</gray>"
+  history-entry: "<dark_gray>•</dark_gray> <gray>%entry%</gray>"
+  notify-enabled: "<#75DFFF>◆</#75DFFF> <gray>%player% перешёл в AFK.</gray>"
+  notify-disabled: "<#75DFFF>◆</#75DFFF> <gray>%player% вернулся.</gray>"
   help:
     - "<dark_gray><strikethrough>                                      </strikethrough>"
-    - "<gradient:#36D1FF:#7B7CFF><bold>P-AFK</bold></gradient> <gray>• <white>КОМАНДЫ"
+    - "<#75DFFF><bold>P-AFK</bold></#75DFFF> <gray>• <white>КОМАНДЫ"
     - "<dark_gray>Единая система AFK для PRIME"
     - ""
-    - "<aqua>/afk</aqua> <dark_gray>—</dark_gray> <gray>включить или выключить AFK"
-    - "<aqua>/pafk reload</aqua> <dark_gray>—</dark_gray> <gray>перезагрузить конфигурацию"
-    - "<aqua>/pafk version</aqua> <dark_gray>—</dark_gray> <gray>версия плагина"
+    - "<aqua><bold>ИГРОКУ</bold></aqua>"
+    - "<#75DFFF>/afk</#75DFFF> <dark_gray>—</dark_gray> <gray>включить или выключить AFK"
+    - ""
+    - "<aqua><bold>АДМИНИСТРАТОРУ</bold></aqua>"
+    - "<#75DFFF>/pafk list</#75DFFF> <dark_gray>—</dark_gray> <gray>список AFK-игроков"
+    - "<#75DFFF>/pafk history</#75DFFF> <dark_gray>—</dark_gray> <gray>история входов и выходов"
+    - "<#75DFFF>/pafk reload</#75DFFF> <dark_gray>—</dark_gray> <gray>перезагрузить конфигурацию"
+    - "<#75DFFF>/pafk version</#75DFFF> <dark_gray>—</dark_gray> <gray>версия плагина"
     - "<dark_gray><strikethrough>                                      </strikethrough>"
