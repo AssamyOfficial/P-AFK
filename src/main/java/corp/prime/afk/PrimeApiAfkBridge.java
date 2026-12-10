@@ -2,6 +2,7 @@ package corp.prime.afk;
 
 import corp.prime.afk.api.AfkService;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.ServicePriority;
 
 /**
@@ -12,7 +13,10 @@ import org.bukkit.plugin.ServicePriority;
  */
 public final class PrimeApiAfkBridge implements corp.prime.api.afk.AfkService {
 
+    private final AfkService delegate;
+
     public PrimeApiAfkBridge(PAfk plugin, AfkService delegate) {
+        this.delegate = delegate;
         Bukkit.getServicesManager().register(
                 corp.prime.api.afk.AfkService.class,
                 this,
@@ -22,24 +26,22 @@ public final class PrimeApiAfkBridge implements corp.prime.api.afk.AfkService {
     }
 
     @Override
-    public boolean isAfk(org.bukkit.entity.Player player) {
+    public boolean isAfk(Player player) {
         return delegate.isAfk(player);
     }
 
     @Override
-    public boolean setAfk(org.bukkit.entity.Player player, boolean afk) {
+    public boolean setAfk(Player player, boolean afk) {
         return delegate.setAfk(player, afk);
     }
 
     @Override
-    public long getAfkSeconds(org.bukkit.entity.Player player) {
+    public long getAfkSeconds(Player player) {
         return delegate.getAfkSeconds(player);
     }
 
     @Override
-    public long getCombatSecondsLeft(org.bukkit.entity.Player player) {
+    public long getCombatSecondsLeft(Player player) {
         return delegate.getCombatSecondsLeft(player);
     }
-
-    private final AfkService delegate = null;
 }
