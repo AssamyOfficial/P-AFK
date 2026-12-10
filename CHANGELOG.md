@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3 — PrimeDev contacts
+
+### Added
+- Команда `/pafk version` теперь показывает кликабельные контакты PrimeDev: VK, Telegram и Discord.
+- Добавлен Discord username `assamy_`.
+
 ## 1.1.2 — PrimeAPI compatibility
 
 ### Added
