@@ -11,6 +11,7 @@ P-AFK — единая система AFK для экосистемы PRIME. П�
 - Combat tag с настраиваемой длительностью и permission bypass.
 - Не использует Player#setInvulnerable и не перезаписывает состояние обычного god mode.
 - Необязательная интеграция с PlaceholderAPI.
+- Необязательная интеграция с PrimeAPI 1.0.
 - Поддержка Paper и Folia.
 
 ## Команды
@@ -43,8 +44,14 @@ P-AFK — единая система AFK для экосистемы PRIME. П�
 
 ## Интеграция для разработчиков
 
-P-AFK регистрирует corp.prime.afk.api.AfkService в Bukkit ServicesManager с приоритетом Highest. Другие плагины могут получить сервис через Bukkit.getServicesManager().load(AfkService.class). Для compile-time интеграции используйте API-интерфейс из исходников или отдельного API-артефакта, не добавляя весь P-AFK jar в runtime.
+P-AFK всегда регистрирует исторический `corp.prime.afk.api.AfkService` в Bukkit ServicesManager.
+
+Если PrimeAPI 1.0 установлен, P-AFK дополнительно регистрирует `corp.prime.api.afk.AfkService`. Оба интерфейса обслуживаются одной AFK-системой: отдельные состояния не создаются.
+
+PrimeAPI является необязательной зависимостью. Если библиотека отсутствует, P-AFK продолжает работать и предоставляет старый API.
+
+Для нового API подключите PrimeAPI как Maven dependency со scope `provided`, добавьте `PrimeAPI` в `softdepend` и проверяйте наличие сервиса через Bukkit ServicesManager.
 
 ## Сборка
 
-Требуется Java 21 и Maven. Выполните mvn clean verify. Собранный jar находится в target/P-AFK-1.0.0.jar.
+Требуется Java 21 и Maven. Выполните `mvn clean verify`. Собранный JAR находится в `target/P-AFK-1.1.2.jar`.
