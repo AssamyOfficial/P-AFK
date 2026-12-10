@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.2 — PrimeAPI compatibility
+
+### Added
+- Добавлена необязательная интеграция с PrimeAPI 1.0 через публичный `corp.prime.api.afk.AfkService`.
+- Новый AFK-контракт регистрируется отдельным адаптером, который загружается только при наличии PrimeAPI.
+
+### Compatibility
+- Сохранён исторический `corp.prime.afk.api.AfkService` и его регистрация в Bukkit ServicesManager.
+- P-AFK продолжает запускаться без PrimeAPI; основная AFK-система не зависит от библиотеки.
+- PrimeAPI и PlaceholderAPI объявлены необязательными soft-зависимостями.
+
 ## 1.1.1 — Tab completion
 
 ### Added
