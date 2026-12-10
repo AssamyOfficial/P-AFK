@@ -32,9 +32,15 @@ final class PAfkCommand implements CommandExecutor, TabCompleter {
                 sender.sendMessage(MiniMessageUtil.render(plugin.getConfig().getString("settings.prefix", "") + " "
                         + plugin.getConfig().getString("messages.reload", "<green>Готово.</green>")));
             }
-            case "version" -> sender.sendMessage(MiniMessageUtil.render(plugin.getConfig().getString("settings.prefix", "") + " "
-                    + plugin.getConfig().getString("messages.version", "<gray>%version%</gray>")
-                    .replace("%version%", plugin.getDescription().getVersion())));
+            case "version" -> {
+                sender.sendMessage(MiniMessageUtil.render(plugin.getConfig().getString("settings.prefix", "") + " "
+                        + plugin.getConfig().getString("messages.version", "<gray>Версия <white>%version%</white>.</gray>")
+                        .replace("%version%", plugin.getDescription().getVersion())));
+                sender.sendMessage(MiniMessageUtil.render("<dark_gray>Поддержка и контакты PrimeDev</dark_gray>"));
+                sender.sendMessage(MiniMessageUtil.render("<gray>VK: <click:open_url:'https://vk.ru/pro100_3abei'><#75DFFF><underlined>vk.ru/pro100_3abei</underlined></#75DFFF></click></gray>"));
+                sender.sendMessage(MiniMessageUtil.render("<gray>Telegram: <click:open_url:'https://t.me/pro100_3abei'><#75DFFF><underlined>t.me/pro100_3abei</underlined></#75DFFF></click></gray>"));
+                sender.sendMessage(MiniMessageUtil.render("<gray>Discord: <click:open_url:'https://discord.gg/hy5MCU4pa'><#75DFFF><underlined>PrimeDev</underlined></#75DFFF></click> <dark_gray>|</dark_gray> <white>assamy_</white></gray>"));
+            }
             case "list" -> {
                 var entries = manager.getAfkEntries();
                 if (entries.isEmpty()) sender.sendMessage(MiniMessageUtil.render(plugin.getConfig().getString("messages.list-empty", "<gray>Нет AFK.</gray>")));
