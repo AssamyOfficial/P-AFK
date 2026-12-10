@@ -54,4 +54,4 @@ PrimeAPI является необязательной зависимостью.
 
 ## Сборка
 
-Требуется Java 21 и Maven. Выполните `mvn clean verify`. Собранный JAR находится в `target/P-AFK-1.1.2.jar`.
+Требуется Java 21 и Maven. Выполните `mvn clean verify`. Собранный JAR находится в `target/P-AFK-1.1.3.jar`.
