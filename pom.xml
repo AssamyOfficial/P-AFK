@@ -42,7 +42,7 @@
     <dependency>
       <groupId>com.github.AssamyOfficial</groupId>
       <artifactId>PrimeAPI</artifactId>
-      <version>main-SNAPSHOT</version>
+      <version>PrimeAPI</version>
       <scope>provided</scope>
       <optional>true</optional>
     </dependency>
